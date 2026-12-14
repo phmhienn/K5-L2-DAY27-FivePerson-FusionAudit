@@ -1,6 +1,6 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27
 
-Đồng bộ theo nhật ký P3 tại commit 14bce58 và giải thích số liệu của P1 được chuyển lại trong trao đổi. Không chạy lại checker hoặc chỉnh ngưỡng. Bốn cờ trước đây bị đánh dấu sai đã được cập nhật theo bằng chứng mới.
+Đồng bộ theo nhật ký P3 tại commit 14bce58 và giải thích số liệu của P1 được chuyển lại trong trao đổi. Không chạy lại checker hoặc chỉnh ngưỡng cho sequence 01–04. Bốn cờ trước đây bị đánh dấu sai đã được cập nhật theo bằng chứng mới.
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
@@ -27,7 +27,14 @@ Sequence 02 có 0 cờ tự động nhưng chưa có lượt kiểm trong nhật
 
 Nhật ký có 8 dòng: seq01 dùng 2, seq02 dùng 0, seq03 dùng 4, seq04 dùng 2. Còn 22/30 lượt theo nhật ký hiện có. Hai trường track_id chứa 4|9 và 4|8 ghi hai track cùng xem trên một ảnh; tính mỗi ảnh một lượt, và khi rà giới hạn track phải tách dấu |. Nếu tính lượt cho cả hai track trong ảnh, mức tối đa hiện có là 2 lượt/track và 4 lượt/sequence, trong giới hạn 3 và 10. Cần giữ thống nhất cách ghi này với P3/coach vì labkit hiện coi cả chuỗi 4|9 là một khóa.
 
-Precision 8/8 chỉ nói về mẫu cờ đã xác nhận; không chứng minh không bỏ sót và không phải recall. Hai cờ implied_speed là cùng một sự kiện ID swap. Cờ no_support đúng về số điểm nhưng chưa xác định nhãn ma, che khuất hay thiếu dữ liệu; track 90 vẫn Hold trong decision.md. Chưa báo recall vì không có mẫu số độc lập. Chưa có flags_holdout.csv.
+Precision 8/8 chỉ nói về mẫu cờ đã xác nhận; không chứng minh không bỏ sót và không phải recall. Hai cờ implied_speed là cùng một sự kiện ID swap. Cờ no_support đúng về số điểm nhưng chưa xác định nhãn ma, che khuất hay thiếu dữ liệu; track 90 vẫn Hold trong decision.md. Chưa báo recall vì không có mẫu số độc lập.
+
+## Holdout · Sequence 05
+
+Đã chạy một lần với bộ ngưỡng tại lock-d27. [flags_holdout.csv](flags_holdout.csv) có 3 cờ tự động, gồm calibration cam01 ở frame 12–19 (0,75°) và tốc độ track 3, 8 ở bước chuyển frame 14–15 (95 và 91 m/s). Cả ba cờ chưa được xác nhận trên ảnh.
+
+- **Ưu tiên `calib_step` cam01, frame 12–19.** Từ ma trận ngoại tham số, góc xoay đổi **0,70°** ở bước 11–12 và giữ đến frame 19 theo độ chính xác của log. Cờ **0,75°** là góc suy từ độ lệch hình chiếu, còn **0,70°** là thay đổi góc đọc từ log. Kiểm hình chiếu của xe đỗ và xe chạy ở hai phía frame 12 trên CVAT.
+- **Track 3 và 8, frame 14–15.** Khoảng dịch chuyển khi giữ ID lần lượt là **9,46 m** và **9,09 m** trong 0,10 s. Khi ghép chéo 3→8 và 8→3, khoảng cách còn **0,04 m** và **0,65 m**. Số liệu gợi ý hoán đổi ID. Kiểm lại hai cuboid trên CVAT trước khi chốt.
 
 ## Kiểm số liệu bổ sung của P4
 

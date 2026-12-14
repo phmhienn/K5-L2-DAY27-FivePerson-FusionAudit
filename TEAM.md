@@ -3,8 +3,8 @@
 ## Thông tin nhóm
 
 - Tên nhóm (mã nhóm): FivePerson
-- Lớp / Level: L2
-- Nhánh thực hiện: A / B / C
+- Lớp / Level: L2A
+- Nhánh thực hiện: A
 - Repo nhóm: `K5-L2-DAY27-FivePerson-FusionAudit`
 
 ## Thành viên

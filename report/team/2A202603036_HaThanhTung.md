@@ -24,7 +24,7 @@
 - Tệp phụ trách: ket-qua/qc6.csv, ket-qua/decision.md; đã đồng bộ flags_01..04.csv và check_report.md theo nhật ký mới.
 - Nguồn đối chiếu: audit_log.csv tại commit 14bce58, flags_01..04.csv, thresholds.yaml, track_health_01..04.csv và giải thích bổ sung của P1.
 - Track 90 seq04 có 0 điểm sau lọc mặt đường trong 8 frame: xác nhận cờ no_support đúng, nhưng giữ Hold vì chưa rõ ghost hay che khuất/thiếu dữ liệu. QC6 seq04/cam01 vẫn Rework do lỗi riêng track 5; hai quyết định được tách trong decision.md.
-- Sequence 02 đã kiểm 200 cuboid và 190 bước chuyển: kích thước không đổi, yaw không nhảy, tốc độ lớn nhất 13,631 m/s và tối thiểu 336 điểm hỗ trợ sau lọc. Cả 6 luật có 0 cờ. Tôi đã mở track 1 và 7 tại frame 0 và 19 trong task 59/job 63; kích thước hiển thị ở hai đầu không đổi. Chưa hoàn tất nhận xét kiểm mẫu ảnh và nhật ký nên vẫn Hold trước Release. Các camera và đoạn chưa đủ kiểm chứng cũng Hold. Chưa có flags_holdout.csv; chưa chạy sequence 05.
+- Sequence 02 đã kiểm 200 cuboid và 190 bước chuyển: kích thước không đổi, yaw không nhảy, tốc độ lớn nhất 13,631 m/s và tối thiểu 336 điểm hỗ trợ sau lọc. Cả 6 luật có 0 cờ. Tôi đã mở track 1 và 7 tại frame 0 và 19 trong task 59/job 63; kích thước hiển thị ở hai đầu không đổi. Chưa hoàn tất nhận xét kiểm mẫu ảnh và nhật ký nên vẫn Hold trước Release. Các camera và đoạn chưa đủ kiểm chứng cũng Hold. Ở thời điểm P4 lập quyết định ban đầu, chưa có kết quả sequence 05. [Kết quả holdout bổ sung](../../ket-qua/flags_holdout.csv)
 - Nhật ký ghi 8/30 lượt; còn 22 theo hồ sơ. Hai dòng ghi hai track cùng ảnh bằng dấu |; cần thống nhất quy ước với P3/coach và kiểm giới hạn theo từng ID.
 - Điều kiện bàn giao: sửa đúng phạm vi lỗi đã xác nhận rồi kiểm lại; bổ sung bằng chứng cho các phạm vi Hold. Không suy ra không bỏ sót từ precision 8/8.
 
@@ -32,9 +32,6 @@
 
 ## 4. Exit ticket
 
-1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
-   - Nhiều khả năng ảnh và LiDAR bị lệch thời gian, mã nguyên nhân là SNS hoặc PRC. Xe đỗ không đổi vị trí nên vẫn khớp, còn xe chạy đã di chuyển nên bị lệch. Cần so thêm vài xe trên cùng camera để kiểm chứng.
-2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?**
-   - Để kiểm tra công cụ trên dữ liệu mới một cách công bằng, tránh xem kết quả rồi sửa ngưỡng cho khớp. Tag lock-d27 lưu bộ ngưỡng đã chọn từ sequence 01–04 trước khi chạy sequence 05.
-3. **Cờ implied_speed báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
-   - Có thể do nhầm ID giữa hai xe hoặc đặt sai tâm cuboid ở một frame. Mở frame bị cờ trên camera thấy rõ xe: hộp ôm xe khác thì nghi nhầm ID; hộp lệch khỏi xe và điểm LiDAR thì nghi sai vị trí. Nếu chưa đủ rõ, ghi Hold và kiểm thêm.
+1. Nhiều khả năng ảnh và LiDAR bị lệch thời gian, mã `SNS` hoặc `PRC`. Xe đỗ vẫn khớp vì không đổi vị trí, còn xe chạy đã di chuyển.
+2. Để đánh giá công cụ trên sequence mới mà không chỉnh ngưỡng theo kết quả. Tag `lock-d27` lưu bộ ngưỡng đã chọn từ sequence 01–04.
+3. Có thể do nhầm ID giữa hai xe hoặc đặt sai tâm cuboid. Mở frame bị cờ trên camera thấy rõ xe. Hộp ôm xe khác gợi ý nhầm ID, còn hộp lệch khỏi xe và cụm điểm LiDAR gợi ý sai tâm.

@@ -19,7 +19,9 @@ Có 8/8 cờ được xác nhận đúng, 0 cờ sai. Hai cờ tốc độ thu�
 | sequence_04 | track 5, frame 0–19; LBL; cam01 | Rework | flags_04.csv dòng 2; audit_log.csv dòng 8: dài 9,50 m, vượt dải Car 3–6 m | Đo lại vật thật, kiểm lớp và khả năng gộp nhiều vật; sửa đúng nguyên nhân rồi kiểm toàn track; không ép về 6 m chỉ để qua ngưỡng |
 | sequence_04 | track 90, frame 4–11; nguyên nhân chưa rõ; cam01 | Hold | flags_04.csv dòng 3; audit_log.csv dòng 9: trước lọc có 39/37/32/37/39/36/40/33 điểm, sau lọc mặt đường còn 0 mỗi frame, dưới 10 điểm trong 8 frame | Cờ no_support được xác nhận đúng. Đã kiểm trực tiếp: điểm thô đều sát đáy, z từ −1,8217 đến −1,7719 m; không có điểm thân xe sau lọc. Cần đối chiếu vật thật và che khuất trước khi chốt ghost; chưa gán LBL/MDL cho track này |
 | sequence_04 | cam03 / cam05 và phạm vi còn lại | Hold | Nhật ký chưa có lượt hai camera này | Kiểm bổ sung theo phạm vi; không mở rộng lỗi track 5 thành lỗi toàn sequence |
-| sequence_05 | cả 3 camera | Hold | Chưa có flags_holdout.csv | Nhận kết quả lần chạy duy nhất sau lock-d27 và xác nhận bằng quỹ lượt còn lại; không chạy lại để bổ sung hồ sơ |
+| sequence_05 | cam01, frame 12–19 | Hold | [flags_holdout.csv](flags_holdout.csv) dòng 2: cờ calibration 0,75° > 0,5° | Kiểm hình chiếu của xe đỗ và xe chạy trên CVAT để xác nhận trước khi chốt nguyên nhân |
+| sequence_05 | track 3 và 8, bước chuyển 14–15 | Hold | [flags_holdout.csv](flags_holdout.csv) dòng 3–4: cờ tốc độ 95 và 91 m/s > 50 m/s | Mở camera thấy rõ hai xe ở frame 14–15 và kiểm liên kết ID trước khi kết luận |
+| sequence_05 | cam03, cam05 và các phạm vi còn lại | Hold | Chưa có cờ gắn riêng cam03 hoặc cam05 | Kiểm mẫu ảnh trước khi xét Release |
 
 ## Quy ước QC6 và ngân sách
 
@@ -32,12 +34,12 @@ Nhật ký ghi 8 lượt, còn 22 lượt theo hồ sơ. 4|9 và 4|8 là hai tra
 ## Việc còn lại
 
 - P3/P2 bổ sung kiểm mẫu sequence 02 và các phạm vi chưa kiểm trong quỹ còn lại; kiểm nguyên nhân thiếu hỗ trợ của track 90. Chỉ ghi lượt thực tế.
-- P2 cung cấp flags_holdout.csv theo quy trình một lần sau khóa ngưỡng; P4 chưa chạy hold-out.
+- Xác nhận 3 cờ tự động trong [flags_holdout.csv](flags_holdout.csv) trên CVAT và ghi lượt mở ảnh thực tế vào nhật ký.
 - Ngưỡng và nội dung phát hiện cờ giữ nguyên. Chỉ checked/correct được đồng bộ theo nhật ký mới. Không thay tag lock-d27. Nhật ký bổ sung sau tag không tự chứng minh thời điểm xem; nhóm cần xác nhận thời điểm thực tế nếu coach hỏi.
 - P5 dùng các phạm vi Rework và Hold trong bảng, không trình bày 8 cờ là 8 lỗi độc lập hoặc 8/8 là không bỏ sót.
 
 ## Kiểm tra bổ sung bằng số liệu
 
-Đã kiểm độc lập sequence 02 và track 90 bằng số liệu, với các kết quả tổng hợp ghi trong hồ sơ này. Sequence 02 đạt các phép kiểm số hiện có nhưng còn thiếu kiểm mẫu ảnh; track 90 xác nhận không có điểm trên mặt đáy quá 0,2 m trong 8 frame nhưng chưa rõ nguyên nhân. Cả hai tiếp tục Hold ở các phạm vi tương ứng. Đã kiểm máy và origin/main, chưa có dữ liệu hoặc kết quả sequence 05 nên chưa thể đánh giá. Không phát sinh lượt mở ảnh và không chạy hold-out.
+Đã kiểm độc lập sequence 02 và track 90 bằng số liệu, với các kết quả tổng hợp ghi trong hồ sơ này. Sequence 02 đạt các phép kiểm số hiện có nhưng còn thiếu kiểm mẫu ảnh; track 90 xác nhận không có điểm trên mặt đáy quá 0,2 m trong 8 frame nhưng chưa rõ nguyên nhân. Cả hai tiếp tục Hold ở các phạm vi tương ứng. Phần kiểm bổ sung này không phát sinh lượt mở ảnh.
 
-Đối chiếu bổ sung track 90: ở 16 hình chiếu (cam01/cam05 × frame 4–11), detection gần nhất cách tâm 146,941–158,919 px, vượt cổng ghép 120 px; IoU lớn nhất 0,03986. Kết hợp 0 điểm thân xe làm tăng nghi vấn ghost nhưng detection mô phỏng không thay được kiểm vật thật, nên giữ Hold về nguyên nhân. Đã fetch lại repo, chưa có kết quả sequence 05 hoặc gói dữ liệu trên máy.
+Đối chiếu bổ sung track 90: ở 16 hình chiếu (cam01/cam05 × frame 4–11), detection gần nhất cách tâm 146,941–158,919 px, vượt cổng ghép 120 px; IoU lớn nhất 0,03986. Kết hợp 0 điểm thân xe làm tăng nghi vấn ghost nhưng detection mô phỏng không thay được kiểm vật thật, nên giữ Hold về nguyên nhân.
