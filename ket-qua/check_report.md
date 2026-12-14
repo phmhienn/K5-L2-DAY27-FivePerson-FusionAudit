@@ -31,6 +31,6 @@ Precision 8/8 chỉ nói về mẫu cờ đã xác nhận; không chứng minh k
 
 ## Kiểm số liệu bổ sung của P4
 
-Đã chạy lại 6 luật trên sequence 02: đều 0 cờ. Theo từng frame, góc lớn nhất trên ba camera là 0,2369° và chênh moving–static lớn nhất 4,4822 px, dưới các ngưỡng 0,5° và 6 px. Track 90 có 0 điểm sau lọc trong 8 frame; các điểm thô đều sát mặt đáy. Chi tiết và giới hạn tại [kiem_tra_bo_sung_P4.md](kiem_tra_bo_sung_P4.md). Đây là kiểm bằng số liệu, không phải lượt xác nhận ảnh; giữ Hold trước Release/khẳng định ghost.
+Đã chạy lại 6 luật trên sequence 02: đều 0 cờ. Theo từng frame, góc lớn nhất trên ba camera là 0,2369° và chênh moving–static lớn nhất 4,4822 px, dưới các ngưỡng 0,5° và 6 px. Track 90 có 0 điểm sau lọc trong 8 frame; các điểm thô đều sát mặt đáy. Đây là kiểm bằng số liệu, không phải lượt xác nhận ảnh; giữ Hold trước Release/khẳng định ghost.
 
-Kiểm toàn bộ track seq02: 200 cuboid và 190 bước chuyển; mọi kích thước không đổi, yaw không nhảy; tốc độ lớn nhất 13,631 m/s và ít nhất 336 điểm hỗ trợ sau lọc. Bảng chi tiết: [seq02_kiem_toan_track.csv](seq02_kiem_toan_track.csv). P4 đã mở track 1/7 ở frame 0/19 trong task 59/job 63, nhưng chưa chốt toàn bộ kiểm mẫu ảnh hay nhật ký. Không ghi thêm lượt thay P3; tiếp tục Hold trước Release.
+Kiểm toàn bộ track seq02: 200 cuboid và 190 bước chuyển; mọi kích thước không đổi, yaw không nhảy; tốc độ lớn nhất 13,631 m/s và ít nhất 336 điểm hỗ trợ sau lọc. P4 đã mở track 1/7 ở frame 0/19 trong task 59/job 63, nhưng chưa chốt toàn bộ kiểm mẫu ảnh hay nhật ký. Không ghi thêm lượt thay P3; tiếp tục Hold trước Release.

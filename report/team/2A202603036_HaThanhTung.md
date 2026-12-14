@@ -28,7 +28,7 @@
 - Nhật ký ghi 8/30 lượt; còn 22 theo hồ sơ. Hai dòng ghi hai track cùng ảnh bằng dấu |; cần thống nhất quy ước với P3/coach và kiểm giới hạn theo từng ID.
 - Điều kiện bàn giao: sửa đúng phạm vi lỗi đã xác nhận rồi kiểm lại; bổ sung bằng chứng cho các phạm vi Hold. Không suy ra không bỏ sót từ precision 8/8.
 
-- Đã kiểm bổ sung bằng số liệu: sequence 02 có 0 cờ ở cả 6 luật; góc theo frame lớn nhất 0,2369° và chênh lớn nhất 4,4822 px, đều dưới ngưỡng. Track 90 có 0 điểm sau lọc trong cả 8 frame; điểm thô đều sát mặt đáy. Giữ Hold vì kiểm mẫu ảnh seq02 và nhật ký chưa hoàn tất, còn nguyên nhân track 90 chưa rõ. Chi tiết tại ket-qua/kiem_tra_bo_sung_P4.md.
+- Đã kiểm bổ sung bằng số liệu: sequence 02 có 0 cờ ở cả 6 luật; góc theo frame lớn nhất 0,2369° và chênh lớn nhất 4,4822 px, đều dưới ngưỡng. Track 90 có 0 điểm sau lọc trong cả 8 frame; điểm thô đều sát mặt đáy. Giữ Hold vì kiểm mẫu ảnh seq02 và nhật ký chưa hoàn tất, còn nguyên nhân track 90 chưa rõ.
 
 ## 4. Exit ticket
 
