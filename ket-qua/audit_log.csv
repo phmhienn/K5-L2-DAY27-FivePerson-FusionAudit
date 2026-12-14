@@ -1,9 +1,9 @@
 seq,frame,track_id,cam,reviewer,reason,finding
-sequence_01,8,all,cam03,P3,calib_step 1.10 deg frame 8-19,Mọi xe kể cả xe đỗ đều lệch khớp ảnh 15.8 px từ frame 8; xác nhận lỗi calibration
-sequence_01,10,3,cam01,P3,size_drift 25% frame 10-19,Trên CVAT box ôm ổn định không trôi kích thước; 25% là biến thiên đo đạc (báo nhầm)
-sequence_03,0,all,cam05,P3,moving_only chênh moving-static 9.7 px frame 0-9,Xe đỗ khớp (2.1 px) còn xe chạy lệch 9.6 px tăng theo tốc độ; xác nhận lỗi đồng bộ
-sequence_03,6,2,cam01,P3,yaw_flip heading jump > threshold frame 6-9,Trên CVAT hướng thật của xe không lật 180 độ (báo nhầm)
-sequence_03,11,4,cam01,P3,implied_speed 84 m/s frame 11-12,Nhảy vị trí bất thường giữa 2 frame; xác nhận lỗi ID switch
-sequence_03,11,6,cam01,P3,implied_speed 84 m/s frame 11-12,Quỹ đạo xe trên CVAT bình thường không nhảy ID (báo nhầm)
+sequence_01,8,4|9,cam03,P3,calib_step 1.10 deg frame 8-19,Frame 8: xe đỗ track 4 lệch 19.0 px và xe chạy track 9 lệch 21.3 px. Cả hai nhóm cùng lệch từ frame 8 đến 19. Xác nhận lỗi calibration.
+sequence_01,10,3,cam01,P3,size_drift 25% frame 10-19,Chiều dài tăng từ 4.352 m lên 5.440 m (+25%) tại frame 10 và giữ đến frame 19. Chiều rộng và chiều cao không đổi. Xác nhận lỗi kích thước nhãn.
+sequence_03,0,4|8,cam05,P3,moving_only chênh moving-static 9.7 px frame 0-9,Frame 0: xe đỗ track 4 lệch 4.4 px và xe chạy track 8 lệch 9.6 px. Trung vị chênh lệch giữa hai nhóm theo từng frame 0-9 là 9.7 px. Xác nhận lỗi đồng bộ.
+sequence_03,6,2,cam01,P3,yaw_flip heading jump > threshold frame 6-9,Xe không quay đầu nhưng yaw nhãn đổi từ -180° sang 0° ở frame 6 và trở về -180° ở frame 10. Xác nhận lỗi hướng nhãn tại frame 6-9.
+sequence_03,11,4,cam01,P3,implied_speed 84 m/s frame 11-12,Frame 11-12: x tăng từ 23.030 m lên 31.476 m trong 0.1 s. Chiều dài đổi từ 4.416 m sang 4.478 m. Xác nhận hoán đổi ID với track 6.
+sequence_03,11,6,cam01,P3,implied_speed 84 m/s frame 11-12,Frame 11-12: x giảm từ 31.536 m xuống 23.092 m trong 0.1 s. Chiều dài đổi từ 4.478 m sang 4.416 m. Cùng sự kiện hoán đổi ID với track 4.
 sequence_04,0,5,cam01,P3,size_plausible l=9.50m w=1.77m h=1.50m,Box dài 9.50m vượt dải 3-6m của xe con; xác nhận lỗi kích thước
-sequence_04,4,90,cam01,P3,no_support < 10 pts frame 4-11,Trên CVAT vẫn có điểm LiDAR nằm trong box (báo nhầm)
+sequence_04,4,90,cam01,P3,no_support < 10 pts frame 4-11,Frame 4-11 có lần lượt 39/37/32/37/39/36/40/33 điểm trong box. Sau khi loại điểm cách đáy box không quá 0.2 m còn 0 điểm mỗi frame. Xác nhận thiếu hỗ trợ LiDAR dưới ngưỡng 10 điểm suốt 8 frame.
