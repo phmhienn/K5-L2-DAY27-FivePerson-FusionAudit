@@ -1,1 +1,9 @@
 seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,8,all,cam03,P3,calib_step 1.10 deg frame 8-19,Mọi xe kể cả xe đỗ đều lệch khớp ảnh 15.8 px từ frame 8; xác nhận lỗi calibration
+sequence_01,10,3,cam01,P3,size_drift 25% frame 10-19,Trên CVAT box ôm ổn định không trôi kích thước; 25% là biến thiên đo đạc (báo nhầm)
+sequence_03,0,all,cam05,P3,moving_only chênh moving-static 9.7 px frame 0-9,Xe đỗ khớp (2.1 px) còn xe chạy lệch 9.6 px tăng theo tốc độ; xác nhận lỗi đồng bộ
+sequence_03,6,2,cam01,P3,yaw_flip heading jump > threshold frame 6-9,Trên CVAT hướng thật của xe không lật 180 độ (báo nhầm)
+sequence_03,11,4,cam01,P3,implied_speed 84 m/s frame 11-12,Nhảy vị trí bất thường giữa 2 frame; xác nhận lỗi ID switch
+sequence_03,11,6,cam01,P3,implied_speed 84 m/s frame 11-12,Quỹ đạo xe trên CVAT bình thường không nhảy ID (báo nhầm)
+sequence_04,0,5,cam01,P3,size_plausible l=9.50m w=1.77m h=1.50m,Box dài 9.50m vượt dải 3-6m của xe con; xác nhận lỗi kích thước
+sequence_04,4,90,cam01,P3,no_support < 10 pts frame 4-11,Trên CVAT vẫn có điểm LiDAR nằm trong box (báo nhầm)
