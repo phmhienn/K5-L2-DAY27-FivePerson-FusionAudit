@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,chua_kiem,1,0,LBL,Rework,Sửa chiều dài track 3 frame 10-19 theo vật thật; kiểm kích thước nhất quán toàn track và chạy lại size_drift
+sequence_01,cam03,8,khong,1,0,SNS,Rework,Hiệu chỉnh calibration cam03 từ frame 8-19; kiểm xe đỗ và xe chạy đạt dung sai 0.5 độ; phần ngoài đoạn này chưa được Release
+sequence_01,cam05,,chua_kiem,0,0,,Hold,Chưa đủ bằng chứng kiểm phạm vi còn lại; bổ sung mẫu xe đỗ và xe chạy trước khi Release
+sequence_02,cam01,,chua_kiem,0,0,,Hold,Đã kiểm 10 track x 20 frame và 190 bước chuyển: kích thước không đổi; yaw không nhảy; tốc độ tối đa 13.631 m/s; ít nhất 336 điểm hỗ trợ; 0 cờ; chờ hoàn thiện kiểm mẫu ảnh và nhật ký trước Release
+sequence_02,cam03,,chua_kiem,0,0,,Hold,Đã kiểm 10 track x 20 frame và 190 bước chuyển: kích thước không đổi; yaw không nhảy; tốc độ tối đa 13.631 m/s; ít nhất 336 điểm hỗ trợ; 0 cờ; chờ hoàn thiện kiểm mẫu ảnh và nhật ký trước Release
+sequence_02,cam05,,chua_kiem,0,0,,Hold,Đã kiểm 10 track x 20 frame và 190 bước chuyển: kích thước không đổi; yaw không nhảy; tốc độ tối đa 13.631 m/s; ít nhất 336 điểm hỗ trợ; 0 cờ; chờ hoàn thiện kiểm mẫu ảnh và nhật ký trước Release
+sequence_03,cam01,,chua_kiem,3,0,LBL,Rework,Sửa yaw track 2 frame 6-9 và hoán đổi ID track 4-6 quanh frame 11-12; kiểm toàn quỹ đạo; yaw không nhảy quá 120 độ và tốc độ không vượt 50 m/s
+sequence_03,cam03,,chua_kiem,0,0,,Hold,Chưa đủ bằng chứng kiểm phạm vi còn lại; bổ sung mẫu xe đỗ và xe chạy trước khi Release
+sequence_03,cam05,,co,1,0,SNS,Rework,Sửa đồng bộ cam05 đoạn 0-9 rồi kiểm chênh xe chạy-xe đỗ không quá 6 px; chưa đủ căn cứ xác định độ trễ ms; kiểm phần còn lại trước Release
+sequence_04,cam01,,chua_kiem,2,0,LBL,Rework,Sửa kích thước hoặc lớp track 5 frame 0-19; track 90 sau lọc chỉ còn 0 điểm trong 8 frame nên giữ Hold về nguyên nhân; cần đối chiếu vật thật và che khuất
+sequence_04,cam03,,chua_kiem,0,0,,Hold,Chưa đủ bằng chứng kiểm phạm vi còn lại; bổ sung mẫu xe đỗ và xe chạy trước khi Release
+sequence_04,cam05,,chua_kiem,0,0,,Hold,Chưa đủ bằng chứng kiểm phạm vi còn lại; bổ sung mẫu xe đỗ và xe chạy trước khi Release
+sequence_05,cam01,,chua_kiem,0,0,,Hold,Chưa có flags_holdout.csv; chờ kết quả lần chạy duy nhất sau lock-d27 và xác nhận bằng quỹ lượt còn lại
+sequence_05,cam03,,chua_kiem,0,0,,Hold,Chưa có flags_holdout.csv; chờ kết quả lần chạy duy nhất sau lock-d27 và xác nhận bằng quỹ lượt còn lại
+sequence_05,cam05,,chua_kiem,0,0,,Hold,Chưa có flags_holdout.csv; chờ kết quả lần chạy duy nhất sau lock-d27 và xác nhận bằng quỹ lượt còn lại
