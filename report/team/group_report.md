@@ -39,17 +39,17 @@ Sau khi đối chiếu bằng chứng mới, bốn cờ từng ghi sai được 
 
 Bộ kiểm tra chạy **một lần** trên sequence 05 với ngưỡng tại `lock-d27` và xuất **3 cờ tự động**. [Kết quả holdout](../../ket-qua/flags_holdout.csv)
 
-| Cờ | Phạm vi | Giá trị và ngưỡng |
-| --- | --- | --- |
-| `calib_step` | cam01, frame 12–19 | **0,75°** > 0,5° |
-| `implied_speed` | track 3, frame 14–15 | **95 m/s** > 50 m/s |
-| `implied_speed` | track 8, frame 14–15 | **91 m/s** > 50 m/s |
+| Cờ | Phạm vi | Giá trị và ngưỡng | Kết luận |
+| --- | --- | --- | --- |
+| `calib_step` | cam01, frame 12–19 | **0,75°** > 0,5° | **Đúng** — lỗi calibration (SNS) |
+| `implied_speed` | track 3, frame 14–15 | **95 m/s** > 50 m/s | **Đúng** — hoán đổi ID với track 8 |
+| `implied_speed` | track 8, frame 14–15 | **91 m/s** > 50 m/s | **Đúng** — cùng sự kiện ID swap với track 3 |
 
-Ưu tiên kiểm **calibration cam01**. Log ngoại tham số ghi bước xoay **0,70°** ở chuyển tiếp frame 11–12 và mức xoay giữ đến frame 19. Cả ba camera giữ **Hold** đến khi đối chiếu hình chiếu cam01 và liên kết ID của track 3, 8 trên CVAT. [Đối chiếu số liệu](../../ket-qua/check_report.md) · [QC6](../../ket-qua/qc6.csv)
+P2 đã mở ảnh trên CVAT và xác nhận **3/3 cờ đúng** (2 lượt, nhật ký dòng 10–11): hình chiếu cam01 lệch từ frame 12 đến 19 (góc suy 0,75°, log ghi bước xoay 0,70°); hai cuboid track 3 và 8 đổi vị trí cho nhau ở frame 14–15, khoảng cách ghép chéo 0,04 m so với 9,46 m khi giữ ID. Holdout không phát hiện cờ sai: bộ ngưỡng đã khóa vẫn bắt được lỗi calibration mới (biên độ nhỏ hơn seq01) và sự kiện ID swap thứ hai. seq05/cam01 chuyển sang Rework; cam03, cam05 giữ Hold vì chưa có cờ và chưa kiểm mẫu. [Đối chiếu số liệu](../../ket-qua/check_report.md) · [QC6](../../ket-qua/qc6.csv)
 
 ## T5 · Quyết định bàn giao và đóng góp
 
-**5 Rework, 10 Hold, 0 Release** trên 15 cặp sequence–camera. Điều kiện theo [QC6](../../ket-qua/qc6.csv) và [hồ sơ bàn giao](../../ket-qua/decision.md).
+**6 Rework, 9 Hold, 0 Release** trên 15 cặp sequence–camera sau khi xác nhận holdout (seq05/cam01 chuyển Hold → Rework). Điều kiện theo [QC6](../../ket-qua/qc6.csv) và [hồ sơ bàn giao](../../ket-qua/decision.md).
 
 | Phạm vi | Quyết định | Bằng chứng và điều kiện |
 | --- | --- | --- |
@@ -60,6 +60,8 @@ Bộ kiểm tra chạy **một lần** trên sequence 05 với ngưỡng tại `
 | Seq03, track 4 và 6, bước chuyển 11–12 | Rework · LBL | Hai track đổi vị trí, tạo bước nhảy khoảng 84 m/s. Sửa liên kết ID và kiểm lại toàn quỹ đạo. |
 | Seq03, cam05, frame 0–9 | Rework · SNS | Kiểm timestamp và sửa ghép thời gian. Đo lại chênh xe chạy−xe đỗ theo ngưỡng 6 px. |
 | Seq04, track 5, frame 0–19 | Rework · LBL | Cuboid dài 9,50 m, vượt dải 3–6 m. Đo lại vật thật và kiểm lớp nhãn. |
+| Seq05, cam01, frame 12–19 | Rework · SNS | P2 xác nhận trên CVAT. Hiệu chỉnh calibration đoạn 0,75° rồi kiểm lại theo 0,5°. |
+| Seq05, track 3 và 8, bước chuyển 14–15 | Rework · LBL | P2 xác nhận hai cuboid đổi vị trí trên CVAT. Sửa liên kết ID và kiểm lại toàn quỹ đạo. |
 | Seq04, track 90, frame 4–11 | Hold | Còn 0 điểm sau lọc mặt đường trong 8 frame. Đối chiếu vật thật và khả năng che khuất để xác định nguyên nhân. |
 
 Các phạm vi thiếu bằng chứng còn lại giữ **Hold** đến khi kiểm mẫu.

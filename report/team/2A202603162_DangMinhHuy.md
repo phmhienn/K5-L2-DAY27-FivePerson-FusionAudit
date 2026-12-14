@@ -13,7 +13,7 @@
 - Đối chiếu ngưỡng tốc độ xe con **50 m/s**. Cờ `implied_speed` ở seq03, cam01, track 4 và 6, bước chuyển frame 11–12, ghi khoảng 84 m/s. Nhật ký P3 xác nhận hai cờ thuộc cùng một sự kiện đổi ID. [Ngưỡng](../../ket-qua/thresholds.yaml) · [Nhật ký](../../ket-qua/audit_log.csv)
 - Bảng tại thời điểm khóa ghi 4/8 cờ đúng. Kết quả sau khi P3 bổ sung bằng chứng và P4 đồng bộ là 8/8 cờ đúng. Seq02 có 0 cờ và vẫn Hold để hoàn tất kiểm mẫu ảnh. [Bảng kiểm định](../../ket-qua/check_report.md) · [QC6](../../ket-qua/qc6.csv)
 - Cả xe đỗ và xe chạy cùng lệch ở seq01/cam03, phù hợp calibration. Ở seq03/cam05, trung vị chênh xe chạy−xe đỗ theo frame là 9,7 px, vượt ngưỡng 6 px và phù hợp lệch đồng bộ. [Bảng kiểm định](../../ket-qua/check_report.md)
-- Sau mốc khóa, bộ kiểm tra xuất 3 cờ tự động cho sequence 05. Các cờ đang chờ xác nhận trên ảnh. [Kết quả holdout](../../ket-qua/flags_holdout.csv)
+- Sau mốc khóa, bộ kiểm tra xuất 3 cờ tự động cho sequence 05. Tôi đã mở ảnh trên CVAT và xác nhận **3/3 cờ đúng**: hình chiếu cam01 lệch từ frame 12 đến 19 (calibration 0,75° > 0,5°) và hai cuboid track 3, 8 đổi vị trí cho nhau ở frame 14–15 (hoán đổi ID). Nhật ký ghi 2 lượt (dòng 10–11, reviewer P2). [Kết quả holdout](../../ket-qua/flags_holdout.csv)
 
 ## 3. Exit ticket
 

@@ -19,8 +19,8 @@ Có 8/8 cờ được xác nhận đúng, 0 cờ sai. Hai cờ tốc độ thu�
 | sequence_04 | track 5, frame 0–19; LBL; cam01 | Rework | flags_04.csv dòng 2; audit_log.csv dòng 8: dài 9,50 m, vượt dải Car 3–6 m | Đo lại vật thật, kiểm lớp và khả năng gộp nhiều vật; sửa đúng nguyên nhân rồi kiểm toàn track; không ép về 6 m chỉ để qua ngưỡng |
 | sequence_04 | track 90, frame 4–11; nguyên nhân chưa rõ; cam01 | Hold | flags_04.csv dòng 3; audit_log.csv dòng 9: trước lọc có 39/37/32/37/39/36/40/33 điểm, sau lọc mặt đường còn 0 mỗi frame, dưới 10 điểm trong 8 frame | Cờ no_support được xác nhận đúng. Đã kiểm trực tiếp: điểm thô đều sát đáy, z từ −1,8217 đến −1,7719 m; không có điểm thân xe sau lọc. Cần đối chiếu vật thật và che khuất trước khi chốt ghost; chưa gán LBL/MDL cho track này |
 | sequence_04 | cam03 / cam05 và phạm vi còn lại | Hold | Nhật ký chưa có lượt hai camera này | Kiểm bổ sung theo phạm vi; không mở rộng lỗi track 5 thành lỗi toàn sequence |
-| sequence_05 | cam01, frame 12–19 | Hold | [flags_holdout.csv](flags_holdout.csv) dòng 2: cờ calibration 0,75° > 0,5° | Kiểm hình chiếu của xe đỗ và xe chạy trên CVAT để xác nhận trước khi chốt nguyên nhân |
-| sequence_05 | track 3 và 8, bước chuyển 14–15 | Hold | [flags_holdout.csv](flags_holdout.csv) dòng 3–4: cờ tốc độ 95 và 91 m/s > 50 m/s | Mở camera thấy rõ hai xe ở frame 14–15 và kiểm liên kết ID trước khi kết luận |
+| sequence_05 | cam01, frame 12–19; SNS | Rework | [flags_holdout.csv](flags_holdout.csv) dòng 2: 0,75° > 0,5°; nhật ký dòng 10: P2 đã mở hình chiếu cam01 hai phía frame 12 trên CVAT, lệch xuất hiện từ frame 12 và giữ đến 19 | Hiệu chỉnh calibration đúng đoạn; kiểm lại đạt 0,5°; kiểm các biên frame 11–12 và 19–20 |
+| sequence_05 | track 3 và 8, bước chuyển 14–15; LBL | Rework | [flags_holdout.csv](flags_holdout.csv) dòng 3–4: 95 và 91 m/s > 50 m/s; nhật ký dòng 11: P2 mở frame 14–15 trên CVAT, hai cuboid đổi vị trí cho nhau; ghép chéo 3→8 cách 0,04 m so với 9,46 m khi giữ ID | Sửa một sự kiện hoán đổi ID giữa hai track; kiểm liên kết từ frame 15 trở đi và toàn quỹ đạo; tốc độ không vượt 50 m/s và ID nhất quán |
 | sequence_05 | cam03, cam05 và các phạm vi còn lại | Hold | Chưa có cờ gắn riêng cam03 hoặc cam05 | Kiểm mẫu ảnh trước khi xét Release |
 
 ## Quy ước QC6 và ngân sách
@@ -34,7 +34,7 @@ Nhật ký ghi 8 lượt, còn 22 lượt theo hồ sơ. 4|9 và 4|8 là hai tra
 ## Việc còn lại
 
 - P3/P2 bổ sung kiểm mẫu sequence 02 và các phạm vi chưa kiểm trong quỹ còn lại; kiểm nguyên nhân thiếu hỗ trợ của track 90. Chỉ ghi lượt thực tế.
-- Xác nhận 3 cờ tự động trong [flags_holdout.csv](flags_holdout.csv) trên CVAT và ghi lượt mở ảnh thực tế vào nhật ký.
+- Đã xong: P2 xác nhận 3/3 cờ holdout đúng trên CVAT và ghi 2 lượt vào nhật ký (dòng 10–11, reviewer P2). Còn 20/30 lượt. Quy ước reviewer nhiều người cần thống nhất lại với P3/coach vì khuyến nghị là một người duy nhất ghi nhật ký.
 - Ngưỡng và nội dung phát hiện cờ giữ nguyên. Chỉ checked/correct được đồng bộ theo nhật ký mới. Không thay tag lock-d27. Nhật ký bổ sung sau tag không tự chứng minh thời điểm xem; nhóm cần xác nhận thời điểm thực tế nếu coach hỏi.
 - P5 dùng các phạm vi Rework và Hold trong bảng, không trình bày 8 cờ là 8 lỗi độc lập hoặc 8/8 là không bỏ sót.
 
