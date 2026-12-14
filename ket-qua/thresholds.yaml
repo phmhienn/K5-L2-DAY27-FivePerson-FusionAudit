@@ -1,0 +1,13 @@
+# Day 27 · Cơ sở chọn ngưỡng từ bảng Track Health và số đo từng frame của sequence 01–04.
+calib_deg: 0.5          # tiêu chí lô, không đổi
+calib_min_frames: 3     # lý do: Bỏ qua dao động 1–2 frame, vẫn phát hiện lệch kéo dài 12 frame ở seq01 và 10 frame ở seq03.
+moving_px: 6.0          # lý do: Xe chạy và xe đỗ chênh tối đa 5,82 px ở 230/240 mẫu, 10 mẫu còn lại chênh ít nhất 6,28 px.
+moving_speed_ms: 1.0    # lý do: Vận tốc trung vị của xe đỗ tối đa 0,75 m/s, của xe chạy từ 6,77 m/s.
+size_cv: 0.05           # lý do: 40/41 track có CV ≤ 0,021, riêng track 3 ở seq01 đạt 0,1111.
+yaw_jump_deg: 120       # lý do: 40/41 track giữ nguyên hướng, chỉ track 2 ở seq03 lật 180°.
+v_max_car_ms: 50        # lý do: 765/767 lần đo có tốc độ ≤ 14,07 m/s, hai lần còn lại đều vượt 84 m/s.
+no_support_frames: 3    # lý do: Bỏ qua lúc thiếu điểm trong 1–2 frame, vẫn phát hiện track 90 ở seq04 thiếu điểm suốt 8 frame.
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
